@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmarTech Tracker – Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="login-page">
+  <div class="bg-image"></div>
+
+  <div class="login-center">
+
+  <!-- LOGO -->
+  <div class="login-logo">
+    <img src="logo.png" alt="SmarTech Tracker Logo">
+  </div>
+
+  <div class="login-card">
+      <h2>Login</h2>
+
+      <select id="role" onchange="renderLoginFields()">
+        <option value="admin">Admin</option>
+        <option value="teacher">Teacher</option>
+        <option value="student">Student</option>
+      </select>
+
+      <!-- Dynamic fields appear here -->
+      <div id="loginFields"></div>
+
+      <div id="loginError" class="error"></div>
+      <button class="btn-primary" onclick="login()">Login</button>
+
+      <div class="mini-note">
+        <span class="muted-note">Tip: Ask the Admin if you don’t know your section/teacher password.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER MATTERS -->
+  <script src="ui.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderLoginFields();
+    });
+  </script>
+</body>
+ <a href="index.html" class="back-home-btn">← Back to Home</a>
+
+  <div class="login-center">
+</html>

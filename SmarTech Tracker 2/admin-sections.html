@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmarTech Tracker – Section Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+  <div class="bg-image"></div>
+
+  <header class="header">
+    <div class="brand">
+      <span class="logo">SmarTech Tracker</span>
+      <h1>Registration</h1>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-secondary" onclick="toggleCreatePanel()">Create</button>
+      <!-- removed logout-btn class to prevent absolute overlap -->
+      <button class="btn-primary small" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="vertical-dashboard">
+
+    <section class="glass-card" id="createPanel" style="display:none;">
+      <h2>Create Section + Assign Teacher</h2>
+
+      <input type="text" id="sectionName" placeholder="Section name (e.g., G11 - ICT A)">
+      <input type="password" id="sectionPass" placeholder="Section password">
+
+      <div class="divider"></div>
+
+      <input type="text" id="teacherName" placeholder="Teacher full name">
+      <input type="text" id="teacherUser" placeholder="Teacher username">
+      <input type="password" id="teacherPass" placeholder="Teacher password">
+
+      <button class="btn-primary" onclick="createSectionAndTeacher()">Save</button>
+    </section>
+
+    <section class="glass-card">
+      <h2>Registered Sections</h2>
+      <div id="sectionsList"></div>
+    </section>
+
+  </main>
+
+  <script src="ui.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="sections.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!requireRole("admin")) return;
+      setPageWelcome("Admin");
+      renderSections();
+    });
+    if (!sessionStorage.getItem("role")) {
+  window.location.replace("login.html");
+}
+
+  </script>
+</body>
+</html>

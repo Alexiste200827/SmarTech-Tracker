@@ -1,0 +1,165 @@
+<!-- index.html (revised: restored Age + Address) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmarTech Tracker – Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dashboard-page">
+  <div class="bg-image"></div>
+
+  <main class="landing">
+
+    <!-- CENTER LOGO (outside hero box) -->
+    <div class="landing-logo">
+      <img src="logo.png" alt="SmarTech Tracker Logo" />
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-box">
+        <div class="hero-badge">✨ Smart • Simple • Organized</div>
+
+        <h2 class="hero-heading">
+          Track written activities<br />
+          <span class="gradient-text">without stress</span>
+        </h2>
+
+        <p class="hero-sub">
+          A clean and organized system that helps teachers manage tasks and
+          helps students stay consistent.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="goLogin()">Get Started</button>
+          <button class="btn-secondary" onclick="scrollToSection('about')">About Us</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="feature-section" id="features">
+      <h3 class="section-title">Core Features</h3>
+
+      <div class="feature-cards">
+        <div class="feature-card">
+          <div class="feature-icon">📘</div>
+          <div class="feature-title">Subject Organization</div>
+          <div class="feature-text">Group activities by subject for better tracking.</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⏳</div>
+          <div class="feature-title">Deadline Status</div>
+          <div class="feature-text">NEW, ALMOST DUE, DUE TODAY, and OVERDUE indicators.</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <div class="feature-title">Role Based Access</div>
+          <div class="feature-text">Admin, Teacher, and Student level access.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="about-section" id="about">
+      <h3 class="section-title">About Us</h3>
+      <p class="section-subtitle">
+        We are a group of 7 students who developed SmarTech Tracker as part of our research project.
+      </p>
+
+      <div class="team-grid">
+        <!-- Leader -->
+        <div class="team-card leader">
+          <div class="team-top"><span class="team-badge leader-badge">Leader</span></div>
+          <div class="team-name">Name: Alexis D. Te</div>
+          <div class="team-info">Age: 17</div>
+          <div class="team-info">Address: Brgy. Quipot, Tiaong, Quezon</div>
+          <div class="team-intro">
+            Led the development of the system and ensured key features were properly implemented and functional.
+          </div>
+        </div>
+
+        <!-- Co-Leader -->
+        <div class="team-card coleader">
+          <div class="team-top"><span class="team-badge coleader-badge">Co-Leader</span></div>
+          <div class="team-name">Name: Justin L. Galangga</div>
+          <div class="team-info">Age: 17</div>
+          <div class="team-info">Address: Brgy. Quipot, Tiaong, Quezon</div>
+          <div class="team-intro">
+            Helped organize the project, assisted with documentation, and supported the team in meeting deadlines.
+          </div>
+        </div>
+
+        <!-- Member -->
+        <div class="team-card">
+          <div class="team-name">Name: Mico C. Albario</div>
+          <div class="team-info">Age: 18</div>
+          <div class="team-info">Address: Brgy. Lusacan, Tiaong, Quezon</div>
+          <div class="team-intro">
+            Contributed to research gathering and assisted in organizing the written documentation of the project.
+          </div>
+        </div>
+
+        <!-- Member -->
+        <div class="team-card">
+          <div class="team-name">Name: John Raidien T. Pagkaliwangan</div>
+          <div class="team-info">Age: 18</div>
+          <div class="team-info">Address: Brgy. Ayusan 2, Tiaong, Quezon</div>
+          <div class="team-intro">
+            Suggested interface improvements and helped test the system to ensure smooth performance.
+          </div>
+        </div>
+
+        <!-- Member -->
+        <div class="team-card">
+          <div class="team-name">Name: Reymart V. Piañar</div>
+          <div class="team-info">Age: 17</div>
+          <div class="team-info">Address: Purok 7, Brgy. Pulo, San Antonio, Quezon</div>
+          <div class="team-intro">
+            Supported tasks, checked details, and helped the team complete requirements on time.
+          </div>
+        </div>
+
+        <!-- Member -->
+        <div class="team-card">
+          <div class="team-name">Name: Josh Ivhan B. Saban</div>
+          <div class="team-info">Age: 18</div>
+          <div class="team-info">Address: Sitio Centro, Brgy. Ayusan 2, Tiaong, Quezon</div>
+          <div class="team-intro">
+            Assisted in data collection and supported the team in completing required tasks.
+          </div>
+        </div>
+
+        <!-- Member -->
+        <div class="team-card">
+          <div class="team-name">Name: Reca Me P. Enero</div>
+          <div class="team-info">Age: 17</div>
+          <div class="team-info">Address: Purok 7, Brgy. Pulo, San Antonio, Quezon</div>
+          <div class="team-intro">
+            Helped prepare presentation materials and contributed ideas to improve the project.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function goLogin() {
+      // keeps history so Back returns to index
+      window.location.href = "login.html";
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

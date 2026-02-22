@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmarTech Tracker – Teacher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+  <div class="bg-image"></div>
+
+  <header class="header">
+    <div class="brand">
+      <span class="logo">SmarTech Tracker</span>
+      <h1 id="sectionTitle">Teacher Dashboard</h1>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-primary small" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="vertical-dashboard">
+
+    <section class="glass-card">
+      <h2>Add Subject</h2>
+      <input type="text" id="subjectName" placeholder="Subject name">
+      <button class="btn-primary" onclick="addSubject()">Add Subject</button>
+    </section>
+
+    <section class="glass-card">
+      <h2>Add Activity</h2>
+
+      <select id="activitySubject"></select>
+      <input type="text" id="activityName" placeholder="Activity name">
+      <textarea id="activityDescription" class="textarea" placeholder="Activity description (optional)"></textarea>
+
+      <!-- ✅ NEW: Start date -->
+      <label class="field-label" for="activityStartDate">When to start the activity</label>
+      <input type="date" id="activityStartDate">
+
+      <!-- Existing deadline -->
+      <label class="field-label" for="activityDeadline">Deadline of the activity</label>
+      <input type="date" id="activityDeadline">
+
+      <input type="number" id="totalScore" placeholder="Total score">
+
+      <button class="btn-primary" onclick="addActivity()">Add Activity</button>
+    </section>
+
+    <section class="glass-card">
+      <h2>Subjects</h2>
+      <div id="subjectList"></div>
+    </section>
+
+  </main>
+
+  <script src="ui.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="subjects.js"></script>
+  <script src="activities.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!requireRole("teacher")) return;
+      setPageWelcome("Teacher");
+
+      const name = sessionStorage.getItem("sectionName") || "";
+      document.getElementById("sectionTitle").textContent = `Section: ${name}`;
+
+      loadSubjects();
+    });
+  </script>
+</body>
+</html>

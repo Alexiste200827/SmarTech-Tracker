@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmarTech Tracker – Student</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+  <div class="bg-image"></div>
+
+  <header class="header">
+    <div class="brand">
+      <span class="logo">SmarTech Tracker</span>
+      <h1 id="sectionTitle">Student Dashboard</h1>
+    </div>
+
+    <div class="top-actions">
+      <!-- removed logout-btn class to prevent absolute overlap -->
+      <button class="btn-primary small" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="vertical-dashboard">
+    <section class="glass-card">
+      <h2>Subjects</h2>
+      <div id="subjectList"></div>
+    </section>
+  </main>
+
+  <script src="ui.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="subjects.js"></script>
+  <script src="activities.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!requireRole("student")) return;
+      setPageWelcome("Student");
+
+      const name = sessionStorage.getItem("sectionName") || "";
+      document.getElementById("sectionTitle").textContent = `Section: ${name}`;
+
+      loadSubjects();
+    });
+    if (!sessionStorage.getItem("role")) {
+  window.location.replace("login.html");
+}
+
+  </script>
+</body>
+</html>
